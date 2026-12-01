@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "fish_client",
+	"version": "1.0",
+	"name": "Fish client",
+	"description": "A multi-purpose mod mod for pvp and",
+	"authors": [
+		"Notfound"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/Errornfd/fish-client"
+	},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/fish_client/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.errornfd.fish_client.FishClient"
+		],
+		"client": [
+			"com.errornfd.fish_client.client.FishClientClient"
+		]
+	},
+	"mixins": [
+		"fish_client.mixins.json",
+		{
+			"config": "fish_client.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
