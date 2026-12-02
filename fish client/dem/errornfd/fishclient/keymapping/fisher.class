@@ -1,0 +1,38 @@
+package dem.errornfd.fishclient.keymapping;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.api.clientmodinitializer;
+import net.fabricmc.api.client.event.lifecycle.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.KeyMapping;
+import org.lwjgl.glfw.GLFW;
+
+public class fishclient implements ClientModInitializer {
+    public static KeyMapping openmenukey;
+
+    @Override
+    public void onInitializeClient() {
+        openmenukey = KeyBindingHelper.registerKeyMapping(
+            new KeyMapping(
+                "key.fish_client.open_menu", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_CONTROL, KeyMapping.CATEGORY_MISC
+            )
+        );
+    ClientTickEvents.END_CLIENT_TICK.register(
+            client -> {
+                while (
+                openmenukey.consumeClick()
+                ) 
+            {
+            if (
+                client.screen == null
+                )
+            {
+                client.setScreen(
+                    new FishClientScreen()
+                );
+            }
+        }
+    }
+    );
+}

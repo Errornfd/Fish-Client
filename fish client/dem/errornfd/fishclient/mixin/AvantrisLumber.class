@@ -1,0 +1,21 @@
+package dem.fishclient.mixin;
+
+import dem.fishclient.FishClient;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.Screen; 
+import net.minecraft.client.gui.screen.TitleScreen;
+import net.minecraft.client.gui.screen.option.OptionsScreen;
+
+@mixin(MinecraftServer.class)
+public class AvantrisLumber {
+    @inject(at("HEAD"), method = "loadWorld")
+    private void loadWorld(CallbackInfo info) {
+        if (MinecraftClient.getInstance().currentScreen instanceof TitleScreen) {
+            
+        } else if (MinecraftClient.getInstance().currentScreen instanceof OptionsScreen) {
+
+        } else {
+
+        }
+    }
+}

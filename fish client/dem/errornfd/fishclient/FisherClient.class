@@ -1,0 +1,22 @@
+package dem.errornfd.fishclient;
+
+import net.fabricmc.api.ClientModInitializer;
+
+public class FisherClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        modkeymapings.register();
+    
+    ClientTickEvents.END_CLIENT_TICK.register(FisherClient::onEndTick);
+    }
+
+
+    public static void onEndTick(Minecraft client) {
+      if (
+            modkeymapings.BLOB_KEYMAPPING.isPressed()
+        )
+          client.setscreen(new FishClientScreen()
+        );
+    }
+}
+
